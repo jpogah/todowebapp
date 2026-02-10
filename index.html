@@ -1,31 +1,38 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A simple TODO web application">
-    <title>TODO App</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple TODO web application">
+  <title>TODO App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+    h1 { margin-bottom: 16px; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    #task-input { flex: 1; padding: 8px; font-size: 16px; }
+    #add-btn { padding: 8px 16px; font-size: 16px; cursor: pointer; }
+    #task-list { list-style: none; }
+    #task-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }
+    #task-list li .task-text { flex: 1; }
+    #task-list li.completed .task-text { text-decoration: line-through; opacity: 0.6; }
+    #task-list li button { cursor: pointer; border: none; background: none; font-size: 18px; padding: 4px 8px; }
+    #empty-state { color: #999; padding: 16px 0; }
+    footer { margin-top: 16px; color: #666; font-size: 14px; }
+    #task-count { font-weight: bold; }
+  </style>
 </head>
 <body>
-    <div class="card">
-        <div class="header">
-            <h1>TODO App</h1>
-        </div>
-
-        <div class="input-section">
-            <input type="text" id="task-input" placeholder="Add a new task...">
-            <button id="add-btn">Add</button>
-        </div>
-
-        <ul id="task-list"></ul>
-
-        <p id="empty-state">No tasks yet. Add one above!</p>
-
-        <div class="footer">
-            <span id="task-count">0 tasks</span>
-        </div>
-    </div>
-    <script src="app.js"></script>
+  <h1>TODO App</h1>
+  <div class="input-row">
+    <input type="text" id="task-input" placeholder="Add a new task...">
+    <button id="add-btn">Add</button>
+  </div>
+  <ul id="task-list"></ul>
+  <p id="empty-state">No tasks yet. Add one above!</p>
+  <footer><span id="task-count">0</span> task(s)</footer>
+  <script src="app.js"></script>
 </body>
 </html>
